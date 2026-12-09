@@ -26,7 +26,9 @@ _TABLE[83] = 49   # 'S'
 _TABLE[69] = 49   # 'E'
 _TABLE = bytes(_TABLE)
 
-_PROBE = 8         # bitset layers before deciding to switch
+_PROBE = 8         # bitset layers before deciding to switch; tuned on
+                   # synthetic perfect/serpentine/open/random batches
+                   # (8 beat 4/12/16/24/40 on total time)
 _WIDE = 28         # flat frontier width that switches back to bitset
 
 
@@ -94,7 +96,7 @@ def _solve_one(rows, r_count, c_count):
         unvisited ^= frontier
         if dist == probe and frontier:
             probe = -1  # decide once; later phases never switch again
-            if (total >= 1500 and frontier.bit_count() <= 3
+            if (total >= 900 and frontier.bit_count() <= 3
                     and open_mask.bit_count() * 5 <= r_count * c_count * 3):
                 ba = bytearray(b"#" * width + grid + b"#" * width)
                 visited = open_mask ^ unvisited ^ frontier
